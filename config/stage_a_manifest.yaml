@@ -1,0 +1,89 @@
+# GammA-7B Stage A Data Manifest
+# Domain weights sum to 100%
+
+seed: 42
+seq_length: 4096
+vocab_size: 32000
+chars_per_token: 4.0
+# tokenizer_path: path/to/your/tokenizer.model
+
+domains:
+  filtered_web:
+    weight: 0.30
+    sources:
+      fineweb-2:
+        weight: 1.0
+        hf_dataset: HuggingFaceFW/fineweb-2
+        license_tag: ODC-By-1.0
+
+  books_longform:
+    weight: 0.18
+    sources:
+      openstax-text:
+        weight: 0.4
+        hf_dataset: crumb/openstax-text
+        license_tag: CC-BY-4.0
+      gutenberg_clean_en:
+        weight: 0.6
+        hf_dataset: nikolina-p/gutenberg_clean_en
+        license_tag: PD
+
+  reference:
+    weight: 0.08
+    sources:
+      wikipedia:
+        weight: 1.0
+        path: null  # Set to local dump path
+        license_tag: CC-BY-SA-3.0
+
+  forums_qa:
+    weight: 0.10
+    sources:
+      stackexchange:
+        weight: 1.0
+        path: null  # Set to local Posts.xml path
+        license_tag: CC-BY-SA-4.0
+
+  code_docs:
+    weight: 0.18
+    sources:
+      the-stack-v2:
+        weight: 0.7
+        hf_dataset: bigcode/the-stack-v2
+        license_tag: various
+      starcoder2data-extras:
+        weight: 0.3
+        hf_dataset: bigcode/starcoder2data-extras
+        license_tag: various
+
+  math:
+    weight: 0.12
+    sources:
+      open-web-math:
+        weight: 1.0
+        hf_dataset: open-web-math/open-web-math
+        license_tag: ODC-By-1.0
+      # proof-pile-2 is OFF by default
+      proof-pile-2:
+        weight: 0.0
+        enabled: false
+        hf_dataset: EleutherAI/proof-pile-2
+        license_tag: composite
+        extra:
+          dedup_against: [open-web-math]
+
+  tutorials_notebooks:
+    weight: 0.02
+    sources:
+      jupyter-notebooks:
+        weight: 1.0
+        enabled: false  # Add source when ready
+        license_tag: various
+
+  paper_teasers:
+    weight: 0.02
+    sources:
+      arxiv-abstracts-2021:
+        weight: 1.0
+        hf_dataset: gfissore/arxiv-abstracts-2021
+        license_tag: CC0-1.0
